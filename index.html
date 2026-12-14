@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/img/s-orange.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=14">
+<link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body>
 <div style="background: #FF5500; padding: clamp(6px, 1.2vw, 14px); font-family: Inter, system-ui, sans-serif; color: #000;">
@@ -20,7 +20,7 @@
 
   <!-- Bandeau affiche -->
   <div style="background: #000; color: #FF5500; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding: 12px clamp(14px, 2.5vw, 28px); font-size: clamp(12px, 1.5vw, 18px); font-weight: 500; letter-spacing: .02em;">
-    <span>→ <span data-c="general.dates_bandeau">28/29 AOÛT 2026</span></span>
+    <span>→ <span data-c="general.dates_bandeau">27/28 AOÛT 2027</span></span>
     <span class="bandeau-stars" style="font-size: 26px; letter-spacing: -2px;">★★★</span>
     <span data-c="general.lieu">SAINT-PAUL-DU-BOIS (49)</span>
   </div>
@@ -87,7 +87,7 @@
         <div class="hex" style="position: absolute; inset: 8px; background: #fff;"></div>
         <div class="hex dots-sm" style="position: absolute; inset: 8px; opacity: .12;"></div>
         <div class="t" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; line-height: .85;">
-          <span class="hex-d" style="font-size: clamp(36px, 3.6vw, 52px);" data-c="general.hexagone_jours">28-29</span><span class="hex-m" style="font-size: clamp(24px, 2.3vw, 33px);" data-c="general.hexagone_mois">AOÛT</span>
+          <span class="hex-d" style="font-size: clamp(36px, 3.6vw, 52px);" data-c="general.hexagone_jours">27-28</span><span class="hex-m" style="font-size: clamp(24px, 2.3vw, 33px);" data-c="general.hexagone_mois">AOÛT</span>
         </div>
       </div>
       <a href="#billetterie" style="position: relative; display: block; flex: 0 1 400px; min-width: 0; width: 100%; max-width: 400px; text-decoration: none; color: #000; background: #FF5500; border: 4px solid #000; box-shadow: 0 0 0 6px #FF5500; border-radius: 8px; overflow: hidden;">
@@ -116,7 +116,7 @@
         <span style="font-size: clamp(64px, 9vw, 120px); font-variant-numeric: tabular-nums;"><span id="cd-h">00</span><small style="font-size: clamp(22px, 2.6vw, 36px); color: #FF5500;"> H</small></span>
         <span style="font-size: clamp(64px, 9vw, 120px); font-variant-numeric: tabular-nums;"><span id="cd-m">00</span><small style="font-size: clamp(22px, 2.6vw, 36px); color: #FF5500;"> MIN</small></span>
       </div>
-      <p style="margin: 6px 0 0; color: #FF5500; font-size: 14px; font-weight: 600; letter-spacing: .08em;" data-c="general.depart_texte">→ DÉPART : VENDREDI 28 AOÛT, 18H</p>
+      <p style="margin: 6px 0 0; color: #FF5500; font-size: 14px; font-weight: 600; letter-spacing: .08em;" data-c="general.depart_texte">→ DÉPART : VENDREDI 27 AOÛT, 18H</p>
       <p style="margin: 8px 0 0; color: #bbb; font-size: clamp(14px, 1.4vw, 16px); line-height: 1.45;" data-c="general.depart_phrase">4 feux allumés sur 5, il ne manque plus que toi pour allumer le dernier.</p>
     </div>
   </section>
@@ -129,15 +129,29 @@
           <p style="margin: 0 0 6px; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; letter-spacing: .12em; color: #FF5500;" data-c="programmation.surtitre">→ LINE-UP 2027</p>
           <h2 class="t" style="margin: 0; font-size: clamp(56px, 8.5vw, 120px); line-height: .85; font-weight: 900; font-style: italic; text-transform: uppercase;" data-c="programmation.titre">Grille de départ</h2>
         </div>
-        <p style="margin: 0; max-width: 380px; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.5;" data-c="programmation.intro">Ouverture du site à 18h, extinction des moteurs à 3h. Entre les deux : 15 départs sur deux circuits.</p>
+        <p id="lu-intro" style="margin: 0; max-width: 380px; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.5;" data-c="programmation.intro" hidden>Ouverture du site à 18h, extinction des moteurs à 3h.</p>
       </div>
 
+      <!-- Message d'attente tant que la line-up n'est pas annoncée (interrupteur dans le back-office) -->
+      <div id="lu-attente" class="lu-attente">
+        <div class="lu-att-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="off"></span></div>
+        <div class="lu-att-txt">
+          <p class="t lu-att-t" id="lu-att-titre">Les pilotes sont encore au stand</p>
+          <p class="lu-att-p" id="lu-att-texte">La programmation sera annoncée très prochainement. Reste branché, les premiers noms arrivent bientôt sur la grille de départ.</p>
+          <div class="lu-att-acts">
+            <a class="t lu-att-btn" href="https://www.instagram.com/speedfestivaloff/" data-href="general.lien_instagram" target="_blank" rel="noopener">Suivre l'annonce sur Instagram ↗</a>
+            <a class="t lu-att-btn2" href="#billetterie">Prendre mon pass →</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="lu-contenu" hidden>
       <!-- Carrousel des artistes : filtre par jour, flèches, glisser au doigt -->
       <div class="ca-ctrl">
         <div class="ca-chips" role="group" aria-label="Filtrer les artistes par jour">
           <button type="button" class="t ca-chip" data-day="all" aria-pressed="true">Tout</button>
-          <button type="button" class="t ca-chip" data-day="ven" aria-pressed="false" id="ca-chip-ven">Ven 28</button>
-          <button type="button" class="t ca-chip" data-day="sam" aria-pressed="false" id="ca-chip-sam">Sam 29</button>
+          <button type="button" class="t ca-chip" data-day="ven" aria-pressed="false" id="ca-chip-ven">Ven 27</button>
+          <button type="button" class="t ca-chip" data-day="sam" aria-pressed="false" id="ca-chip-sam">Sam 28</button>
         </div>
         <div class="ca-nav">
           <button type="button" class="ca-arrow" id="ca-prev" aria-label="Artistes précédents"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
@@ -158,8 +172,8 @@
       <!-- Commandes : onglets jour (mobile) + filtre par scène (code couleur) -->
       <div class="lu-ctrl">
         <div class="lu-tabs" role="tablist" aria-label="Choisir le jour">
-          <button type="button" role="tab" class="t lu-tab" id="lu-tab-ven" data-day="ven" aria-selected="true" aria-controls="lu-day-ven">Ven 28 · Qualifs</button>
-          <button type="button" role="tab" class="t lu-tab" id="lu-tab-sam" data-day="sam" aria-selected="false" aria-controls="lu-day-sam">Sam 29 · Course</button>
+          <button type="button" role="tab" class="t lu-tab" id="lu-tab-ven" data-day="ven" aria-selected="true" aria-controls="lu-day-ven">Ven 27 · Qualifs</button>
+          <button type="button" role="tab" class="t lu-tab" id="lu-tab-sam" data-day="sam" aria-selected="false" aria-controls="lu-day-sam">Sam 28 · Course</button>
         </div>
         <div class="lu-chips" role="group" aria-label="Filtrer par scène">
           <button type="button" class="t lu-chip" data-scene="all" aria-pressed="true">Tout</button>
@@ -171,13 +185,14 @@
       <!-- Une colonne par jour sur desktop, un jour à la fois (onglets) sur mobile -->
       <div class="lu-days" data-day="ven">
         <div class="lu-day" id="lu-day-ven" role="tabpanel" aria-labelledby="lu-tab-ven" data-day="ven">
-          <h3 class="t lu-dayh"><b data-c="programmation.vendredi">VENDREDI 28</b> <span data-c="programmation.vendredi_nom">Qualifs</span></h3>
+          <h3 class="t lu-dayh"><b data-c="programmation.vendredi">VENDREDI 27</b> <span data-c="programmation.vendredi_nom">Qualifs</span></h3>
           <ul class="lu-list" id="ven-list"></ul>
         </div>
         <div class="lu-day" id="lu-day-sam" role="tabpanel" aria-labelledby="lu-tab-sam" data-day="sam">
-          <h3 class="t lu-dayh"><b data-c="programmation.samedi">SAMEDI 29</b> <span data-c="programmation.samedi_nom">Course</span></h3>
+          <h3 class="t lu-dayh"><b data-c="programmation.samedi">SAMEDI 28</b> <span data-c="programmation.samedi_nom">Course</span></h3>
           <ul class="lu-list" id="sam-list"></ul>
         </div>
+      </div>
       </div>
       </div>
     </div>
@@ -319,6 +334,23 @@
     </div>
   </section>
 
+  <!-- ZONE MÉDIA : photographes, vidéastes, presse -->
+  <section id="presse" class="pr" aria-labelledby="pr-title">
+    <div class="pr-wrap">
+      <div class="pr-txt">
+        <p class="pr-kick" data-c="presse.surtitre">→ ZONE MÉDIA</p>
+        <h2 id="pr-title" class="t pr-h2" data-c="presse.titre">Photographes, vidéastes, presse</h2>
+        <p class="pr-p" id="pr-texte">Tu veux couvrir le Speed, shooter les pilotes ou filmer la course ? Envoie-nous ta demande d'accréditation avec ton média, ton projet et quelques exemples de ton travail.</p>
+        <div id="pr-action"></div>
+      </div>
+      <ul class="pr-passes" aria-label="Accréditations">
+        <li class="pr-pass" style="--c: #FF5500;"><span class="pr-hole" aria-hidden="true"></span><span class="pr-lab">PASS</span><span class="t pr-nm">PHOTO</span><span class="pr-bar">ACCÈS PIT LANE</span></li>
+        <li class="pr-pass" style="--c: #00FF97;"><span class="pr-hole" aria-hidden="true"></span><span class="pr-lab">PASS</span><span class="t pr-nm">VIDÉO</span><span class="pr-bar">ACCÈS PIT LANE</span></li>
+        <li class="pr-pass" style="--c: #FC8AFD;"><span class="pr-hole" aria-hidden="true"></span><span class="pr-lab">PASS</span><span class="t pr-nm">PRESSE</span><span class="pr-bar">ACCÈS PIT LANE</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- PARTENAIRES -->
   <section id="partenaires" style="background: #FFF8E6; padding: clamp(56px, 6vw, 80px) clamp(16px, 2.5vw, 28px);">
     <div style="max-width: 1240px; margin: 0 auto;">
@@ -344,7 +376,7 @@
     <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px;">
       <div style="display: flex; flex-direction: column; gap: 16px; flex: 1 1 260px; min-width: 0;">
         <img src="assets/img/logo-orange.png" alt="Speed Festival" style="width: min(320px, 100%); height: auto;">
-        <p style="margin: 0; color: #bbb; max-width: 340px; line-height: 1.5;"><span data-c="general.pied_de_page">Festival de vitesse depuis 2021.</span><br><span data-c="general.dates_bandeau">28/29 août 2026</span> · <span data-c="general.lieu">Saint-Paul-du-Bois (49)</span></p>
+        <p style="margin: 0; color: #bbb; max-width: 340px; line-height: 1.5;"><span data-c="general.pied_de_page">Festival de vitesse depuis 2021.</span><br><span data-c="general.dates_bandeau">27/28 août 2027</span> · <span data-c="general.lieu">Saint-Paul-du-Bois (49)</span></p>
       </div>
       <div class="t" style="display: flex; flex-direction: column; gap: 4px; font-size: 24px; font-weight: 700; text-transform: uppercase;">
         <a class="navlink" href="#billetterie" style="min-height: 40px; display: flex; align-items: center;">Billetterie</a>
@@ -352,16 +384,17 @@
         <a class="navlink" href="#" data-href="general.lien_contact" style="min-height: 40px; display: flex; align-items: center;">Contact</a>
         <a class="navlink" href="#" data-href="general.lien_mentions" style="min-height: 40px; display: flex; align-items: center;">Mentions légales</a>
       </div>
-      <form style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px; min-width: 0; max-width: 420px;">
-        <label for="nl-a" class="t" style="font-size: clamp(24px, 2.4vw, 28px); font-weight: 900; font-style: italic; text-transform: uppercase; color: #FF5500;">La newsletter des pilotes</label>
-        <div style="display: flex; gap: 8px;">
-          <input id="nl-a" type="email" placeholder="ton@email.fr" style="flex: 1; min-width: 0; min-height: 48px; border: 3px solid #fff; background: #000; color: #fff; padding: 0 14px; font-size: 16px; border-radius: 6px;">
-          <button type="submit" class="t" style="min-height: 48px; background: #FF5500; color: #000; border: 0; border-radius: 6px; padding: 0 20px; font-size: 22px; font-weight: 900; cursor: pointer;">GO</button>
-        </div>
-      </form>
+      <div class="ft-social">
+        <p class="t ft-social-t">Suis la course en direct</p>
+        <a class="t ft-insta" href="https://www.instagram.com/speedfestivaloff/" data-href="general.lien_instagram" target="_blank" rel="noopener">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          Suivre sur Instagram <span aria-hidden="true">↗</span>
+        </a>
+        <span class="ft-handle">@speedfestivaloff</span>
+      </div>
     </div>
     <div class="bar" style="max-width: 1240px; margin: 40px auto 0; border-top: 1px solid #333; padding-top: 16px; color: #FF5500; font-size: 14px;">
-      <span>→ <span data-c="general.dates_bandeau">28/29 AOÛT 2026</span></span><span>★★★</span><span data-c="general.lieu">SAINT-PAUL-DU-BOIS (49)</span>
+      <span>→ <span data-c="general.dates_bandeau">27/28 AOÛT 2027</span></span><span>★★★</span><span data-c="general.lieu">SAINT-PAUL-DU-BOIS (49)</span>
     </div>
   </footer>
 
@@ -407,6 +440,6 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=11"></script>
+<script src="assets/js/main.js?v=12"></script>
 </body>
 </html>

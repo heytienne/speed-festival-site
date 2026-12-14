@@ -73,7 +73,7 @@
   const SCENES = { arena: ['Speed Arena', '#FF5500'], boiler: ['Boiler Vroom', '#00FF97'] };
   const BLOCS = {
     'compte-a-rebours': { t: 'Compte à rebours', ic: '⏱' }, programmation: { t: 'Grille de départ', ic: '🏁' }, infos: { t: 'Briefing pilotes', ic: 'ℹ' },
-    replay: { t: 'Le replay', ic: '📷' }, projet: { t: 'Le tour de piste (projet)', ic: '🛣' }, valeurs: { t: 'Le code de la route (valeurs)', ic: '⚠' }, billetterie: { t: 'Billetterie', ic: '🎟' }, benevoles: { t: 'Rejoins le stand', ic: '🙋' }, partenaires: { t: 'Partenaires', ic: '🤝' },
+    replay: { t: 'Le replay', ic: '📷' }, projet: { t: 'Le tour de piste (projet)', ic: '🛣' }, valeurs: { t: 'Le code de la route (valeurs)', ic: '⚠' }, billetterie: { t: 'Billetterie', ic: '🎟' }, benevoles: { t: 'Rejoins le stand', ic: '🙋' }, presse: { t: 'Zone média (presse, photo, vidéo)', ic: '📸' }, partenaires: { t: 'Partenaires', ic: '🤝' },
     'texte-libre': { t: 'Bloc texte + image', ic: '¶', libre: true, d: 'Titre, texte, image et bouton, sur le fond de ton choix.' },
     annonce: { t: 'Bandeau annonce', ic: '📣', libre: true, d: 'Un message court et voyant, avec un bouton.' }
   };
@@ -208,7 +208,9 @@
       { t: 'Projet & valeurs (passages à compléter)', d: todos(S.c.apropos) ? 0 : 1, n: 1, r: 'apropos', note: todos(S.c.apropos) ? plural(todos(S.c.apropos), 'passage') + ' à compléter' : '' },
       { t: 'Logos partenaires', d: Math.min((S.c.partenaires.logos || []).length, 1), n: 1, r: 'partenaires', note: (S.c.partenaires.logos || []).length ? '' : 'Aucun logo' },
       { t: 'E-mail partenariats', d: S.c.partenaires.email ? 1 : 0, n: 1, r: 'partenaires' },
-      { t: 'Lien d’inscription bénévoles', d: ben.bouton_lien ? 1 : 0, n: 1, r: 'benevoles' }
+      { t: 'Lien d’inscription bénévoles', d: ben.bouton_lien ? 1 : 0, n: 1, r: 'benevoles' },
+      { t: 'Contact presse / photo / vidéo', d: ((S.c.accueil.blocs || []).find((b) => b.type === 'presse') || {}).bouton_lien ? 1 : 0, n: 1, r: 'pages/presse' },
+      { t: 'Annonce de la line-up', d: S.c.programmation.annoncee === false ? 0 : 1, n: 1, r: 'programmation', note: S.c.programmation.annoncee === false ? 'Message d’attente affiché' : '' }
     ];
   }
   const SCREENS = {};
@@ -285,6 +287,8 @@
       case 'partenaires': body = inp('partenaires', 'titre', 'Titre') + inp('partenaires', 'appel', 'Phrase d’appel') + inp('partenaires', 'email', 'E-mail partenariats', { type: 'email', req: true }) + go('partenaires', 'Gérer les logos'); break;
       case 'benevoles': body = inp('accueil', P + 'surtitre', 'Surtitre') + inp('accueil', P + 'titre', 'Titre') + inp('accueil', P + 'texte', 'Texte', { area: true, rows: 3 }) +
         `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'Lien du formulaire', { req: true, ph: 'https://…' })}</div>` + imgField('accueil', P + 'photo', 'Photo'); break;
+      case 'presse': body = inp('accueil', P + 'surtitre', 'Surtitre') + inp('accueil', P + 'titre', 'Titre') + inp('accueil', P + 'texte', 'Texte', { area: true, rows: 3 }) +
+        `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'E-mail ou lien du formulaire', { req: true, ph: 'presse@… ou https://…', hint: 'Une adresse e-mail seule ouvre la messagerie.' })}</div>`; break;
       case 'texte-libre': body = seg('accueil', P + 'fond', 'Fond', FONDS) + inp('accueil', P + 'surtitre', 'Surtitre', { ph: '→ NOUVEAUTÉ 2027' }) + inp('accueil', P + 'titre', 'Titre') + inp('accueil', P + 'texte', 'Texte', { area: true, hint: TODO_HINT }) +
         imgField('accueil', P + 'image', 'Image (facultative)') + `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'Lien du bouton', { ph: 'https://… ou #billetterie' })}</div>`; break;
       case 'annonce': body = seg('accueil', P + 'fond', 'Fond', FONDS) + inp('accueil', P + 'texte', 'Message') + `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'Lien du bouton', { ph: 'https://… ou #billetterie' })}</div>`; break;
@@ -341,6 +345,15 @@
         <div class="tbl-wrap"><table><thead><tr><th>Horaire</th><th>Artiste</th><th>Scène</th><th>Jour</th><th>Photo</th><th>Bio</th><th>Écoute</th><th>Statut</th></tr></thead><tbody id="prog-body">${progRows()}</tbody></table></div>
         <p class="hint" style="padding:0 18px 14px;margin:0">Les artistes sont rangés automatiquement par horaire sur le site. Les textes de la section (titre, jours) se modifient dans <a href="#pages/programmation">Pages &amp; blocs</a>.</p></section>
       <div class="sticky">${editor}</div></div>`;
+  };
+
+  /* Annonce de la line-up : tant qu'elle n'est pas annoncée, le site affiche un message d'attente */
+  const ecranProgrammation = SCREENS.programmation;
+  SCREENS.programmation = function () {
+    const on = S.c.programmation.annoncee !== false;
+    return card('Annonce de la line-up', `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">${sw('programmation', 'annoncee', 'Afficher les artistes sur le site', true)}
+        <span class="pill ${on ? 'ok' : 'warn'}">${on ? 'Line-up visible' : 'Message d’attente affiché'}</span></div>` +
+      (on ? '' : `<div class="g2">${inp('programmation', 'attente_titre', 'Titre du message d’attente')}${inp('programmation', 'attente_texte', 'Texte du message d’attente', { area: true, rows: 3 })}</div>`)) + ecranProgrammation();
   };
 
   /* ---------- Écran : billetterie ---------- */
@@ -462,7 +475,7 @@
       ${card('Édition', `<div class="g2">${inp('general', 'dates_bandeau', 'Dates affichées', { ph: '28/29 AOÛT 2027' })}${inp('general', 'lieu', 'Lieu')}</div>` +
         inp('general', 'depart', 'Ouverture des portes (compte à rebours, heure de Paris)', { type: 'datetime-local', req: true }) + inp('general', 'depart_texte', 'Date affichée sous le compte à rebours') +
         `<div class="g2">${inp('general', 'hexagone_jours', 'Hexagone : jours')}${inp('general', 'hexagone_mois', 'Hexagone : mois')}</div>` + inp('general', 'accroche', 'Accroche'))}
-      ${card('Pied de page', inp('general', 'pied_de_page', 'Texte') + inp('general', 'lien_contact', 'Lien « Contact »', { ph: 'mailto:… ou https://…' }) + inp('general', 'lien_mentions', 'Lien « Mentions légales »'))}
+      ${card('Pied de page', inp('general', 'pied_de_page', 'Texte') + inp('general', 'lien_contact', 'Lien « Contact »', { ph: 'mailto:… ou https://…' }) + inp('general', 'lien_mentions', 'Lien « Mentions légales »') + inp('general', 'lien_instagram', 'Lien Instagram', { ph: 'https://www.instagram.com/…', hint: 'Bouton « Suivre sur Instagram » du pied de page et du message d’attente de la line-up.' }))}
       </div><div style="display:flex;flex-direction:column;gap:20px">
       <section class="card"><div class="card-h"><h2>Équipe</h2></div><div>${team}</div>
         <form class="card-b" data-form="member" style="border-top:1px solid #EFEDE8"><strong>Ajouter un membre</strong><div class="g2"><div class="field"><label for="m-nom">Nom</label><input class="inp" id="m-nom" name="nom" required maxlength="60"></div><div class="field"><label for="m-login">Identifiant</label><input class="inp" id="m-login" name="login" required autocapitalize="none"></div></div>

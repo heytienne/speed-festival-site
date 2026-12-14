@@ -3,17 +3,17 @@
   "titre": "Le tour de piste",
   "intro": "En 2021, une bande de potes de Saint-Paul-du-Bois s'est mise en tête de monter un festival électro dans le Maine-et-Loire. Lunettes de vitesse sur le nez, elle n'a jamais levé le pied depuis.",
   "etapes": [
-    { "annee": "2021", "titre": "Le départ", "texte": "Une bande de potes, un terrain à Saint-Paul-du-Bois et la première édition.", "couleur": "orange" },
-    { "annee": "2022", "titre": "[[À compléter]]", "texte": "[[Ce qui a changé cette année-là]]", "couleur": "jaune" },
-    { "annee": "2023", "titre": "[[À compléter]]", "texte": "[[Ce qui a changé cette année-là]]", "couleur": "jaune" },
-    { "annee": "2024", "titre": "[[À compléter]]", "texte": "[[Ce qui a changé cette année-là]]", "couleur": "jaune" },
-    { "annee": "2025", "titre": "Deux circuits", "texte": "La Speed Arena et son compteur, la Boiler Vroom autour de la Speed Mobile.", "couleur": "vert" },
-    { "annee": "2026", "titre": "[[À compléter]]", "texte": "[[Ce qui a changé cette année-là]]", "couleur": "jaune" },
-    { "annee": "2027", "titre": "15 au départ", "texte": "15 artistes, 2 scènes, 2 nuits. La course continue.", "couleur": "rose" }
+    { "annee": "2021", "titre": "Le départ", "texte": "Une bande de copains à l'orga, 300 festivaliers réunis à Saint-Paul.", "couleur": "orange" },
+    { "annee": "2022", "titre": "Le Speed évolue", "texte": "On y découvre des pilotes comme Roland Cristal et Slimka.", "couleur": "jaune" },
+    { "annee": "2023", "titre": "Changement de dimension", "texte": "Le Speed s'approche des 1000 festivaliers.", "couleur": "vert" },
+    { "annee": "2024", "titre": "1000 speedos par soir", "texte": "1000 festivaliers chaque soir, et l'orga s'agrandit.", "couleur": "bleu" },
+    { "annee": "2025", "titre": "La Boiler Vroom", "texte": "Création de la Boiler Vroom pour fêter les 5 ans en grande pompe.", "couleur": "vert" },
+    { "annee": "2026", "titre": "La course continue", "texte": "15 artistes, 2 scènes, 2 nuits.", "couleur": "orange" },
+    { "annee": "2027", "titre": "7e édition", "texte": "L'équipe est plus que motivée pour une 7e édition de folie.", "couleur": "rose" }
   ],
   "chapitres": [
-    { "surtitre": "TOUR 1", "titre": "La naissance", "texte": "Au départ, il y a des copains, un terrain et beaucoup trop d'idées. Le premier Speed se monte à la débrouille, entre deux blagues et trois rallonges électriques.\n[[Anecdote de la première édition à compléter]]", "photo": "assets/img/p090.jpg", "description": "Une bande de potes en combinaisons orange au camping" },
-    { "surtitre": "TOUR 2", "titre": "Le développement", "texte": "Édition après édition, le Speed accélère : une scène en forme de compteur de vitesse, la Boiler Vroom en son 360° autour de la Speed Mobile, des bénévoles en t-shirt rose et toujours le même esprit.\n[[Chiffres clés à compléter : public, bénévoles…]]", "photo": "assets/img/p350.jpg", "description": "La scène compteur de vitesse, de nuit, devant la foule" }
+    { "surtitre": "TOUR 1", "titre": "La naissance", "texte": "Au départ, il y a une bande de copains à l'orga, un terrain à Saint-Paul-du-Bois et beaucoup trop d'idées. Pour la première édition, en 2021, 300 festivaliers répondent présent.", "photo": "assets/img/p090.jpg", "description": "Une bande de potes en combinaisons orange au camping" },
+    { "surtitre": "TOUR 2", "titre": "Le développement", "texte": "Édition après édition, le Speed accélère : Roland Cristal et Slimka sur la grille en 2022, près de 1000 festivaliers en 2023, 1000 speedos par soir en 2024, puis la Boiler Vroom pour fêter les 5 ans en 2025.\nL'orga s'agrandit, l'esprit reste le même.", "photo": "assets/img/p350.jpg", "description": "La scène compteur de vitesse, de nuit, devant la foule" }
   ],
   "valeurs_surtitre": "→ NOS VALEURS",
   "valeurs_titre": "Le code de la route",

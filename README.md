@@ -52,7 +52,8 @@ Ensuite, **les contenus vivent sur le serveur** : ne plus renvoyer `content/` ni
 
 ## À compléter
 
-- Dates de l'édition 2027 (le site affiche encore 28/29 août 2026, le compte à rebours est donc à 0).
+- Contact presse / photo / vidéo (bloc « Zone média » dans Pages & blocs), détails du Briefing pilotes, contact prévention (encadré des valeurs).
+- Line-up : masquée derrière un message d'attente ; l'afficher depuis Programmation → « Afficher les artistes sur le site ».
 - Photos presse, présentations et magic links des artistes 2027, prix et liens des pass, infos d'accès et de camping, logos partenaires, e-mail partenariats.
 
 ## Crédits

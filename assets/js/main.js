@@ -36,6 +36,7 @@
       var d = {};
       FICHIERS.forEach(function (f, i) { d[f] = list[i]; });
       d.benevoles = (d.accueil.blocs || []).filter(function (b) { return b.type === 'benevoles'; })[0] || {};
+      d.presse = (d.accueil.blocs || []).filter(function (b) { return b.type === 'presse'; })[0] || {};
       return d;
     });
   }
@@ -58,7 +59,7 @@
 
   /* ---------- Compte à rebours : 0 = ouverture (heure de Paris) ---------- */
   function compteARebours(depart) {
-    var iso = depart || '2026-08-28T18:00';
+    var iso = depart || '2027-08-27T18:00';
     if (!/[+-]\d\d:?\d\d$|Z$/.test(iso)) iso += (iso.length <= 16 ? ':00' : '') + '+02:00'; /* heure d'été de Paris */
     var cible = Date.parse(iso);
     function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
@@ -72,7 +73,7 @@
   }
 
   /* ---------- Ordre et visibilité des blocs de l'accueil ---------- */
-  var SECTIONS = { 'compte-a-rebours': 'compte-a-rebours', programmation: 'grille', infos: 'infos', replay: 'replay', projet: 'projet', valeurs: 'valeurs', billetterie: 'billetterie', benevoles: 'benevoles', partenaires: 'partenaires' };
+  var SECTIONS = { 'compte-a-rebours': 'compte-a-rebours', programmation: 'grille', infos: 'infos', replay: 'replay', projet: 'projet', valeurs: 'valeurs', billetterie: 'billetterie', benevoles: 'benevoles', presse: 'presse', partenaires: 'partenaires' };
   function blocLibre(b) {
     var fond = col(b.fond, '#FFF8E6'), sombre = /^(noir|marron)$/.test(b.fond || '');
     var s = document.createElement('section');
@@ -147,6 +148,16 @@
     document.querySelectorAll('.lu-tab').forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-day') === day)); });
   }
   function grille(p) {
+    /* Line-up pas encore annoncée : message d'attente à la place des artistes (interrupteur « annoncee » du back-office) */
+    var annoncee = p.annoncee !== false;
+    $('lu-attente').hidden = annoncee;
+    $('lu-contenu').hidden = !annoncee;
+    $('lu-intro').hidden = !annoncee;
+    if (!annoncee) {
+      if (p.attente_titre) $('lu-att-titre').textContent = p.attente_titre;
+      if (p.attente_texte) $('lu-att-texte').innerHTML = txt(p.attente_texte);
+      return;
+    }
     ['ven', 'sam'].forEach(function (day) {
       var list = (p.artistes || []).filter(function (a) { return a.jour === day && a.nom && a.publie !== false; })
         .sort(function (x, y) { return minutes(x.debut) - minutes(y.debut); }).map(slot);
@@ -455,6 +466,19 @@
     $('ap-aide').hidden = !a.aide_titre;
   }
 
+  /* ---------- Zone média : photographes, vidéastes, presse ---------- */
+  function presse(p) {
+    if (p.surtitre) $('presse').querySelector('[data-c="presse.surtitre"]').textContent = p.surtitre;
+    if (p.titre) $('presse').querySelector('[data-c="presse.titre"]').textContent = p.titre;
+    if (p.texte) $('pr-texte').innerHTML = txt(p.texte);
+    var brut = String(p.bouton_lien || '').trim();
+    /* une simple adresse e-mail devient un lien mailto */
+    var lien = /^[^\s:#\/@]+@[^\s@\/]+\.[a-z]{2,}$/i.test(brut) ? 'mailto:' + brut : url(brut);
+    $('pr-action').innerHTML = lien
+      ? '<a class="t pr-btn" href="' + esc(lien) + '"' + (/^https?:/.test(lien) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.bouton_texte || 'Nous contacter') + ' →</a>'
+      : '<p class="pr-p"><span class="im-todo">E-mail ou formulaire de contact presse à compléter</span></p>';
+  }
+
   /* ---------- Lancement ---------- */
   charger().then(function (d) {
     remplirTextes(d);
@@ -466,6 +490,7 @@
     infos(d.infos);
     partenaires(d.partenaires);
     apropos(d.apropos);
+    presse(d.presse);
     document.documentElement.classList.add('contenus-ok');
     if (APERCU) {
       var ban = document.createElement('div');

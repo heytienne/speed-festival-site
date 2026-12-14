@@ -31,11 +31,10 @@
       "texte_pictogramme": "00h",
       "intro": "",
       "horaires": [
-        { "jour": "Vendredi 28", "ouverture": "18h00", "premier_depart": "19h00 · Boiler Vroom", "fermeture": "03h00" },
-        { "jour": "Samedi 29", "ouverture": "18h00", "premier_depart": "19h00 · Boiler Vroom", "fermeture": "03h00" }
+        { "jour": "Vendredi 27", "ouverture": "18h00", "premier_depart": "19h00 · Boiler Vroom", "fermeture": "03h00" },
+        { "jour": "Samedi 28", "ouverture": "18h00", "premier_depart": "19h00 · Boiler Vroom", "fermeture": "03h00" }
       ],
       "lignes": [
-        { "titre": "Derniers tours", "texte": "Vendredi : Benwal jusqu’à 02h50 sur la Speed Arena. Samedi : le Speed All Stars End Show jusqu’à 02h45." },
         { "titre": "Camping", "texte": "Horaires d’ouverture et de départ du camping : [[à compléter]]." },
         { "titre": "Sortie définitive", "texte": "Entre le festival et le camping, la sortie est définitive : pas d’aller-retour une fois sorti." }
       ],
