@@ -2,10 +2,11 @@
   "blocs": [
     { "type": "compte-a-rebours", "visible": true },
     { "type": "programmation", "visible": true },
-    { "type": "infos", "visible": true },
-    { "type": "replay", "visible": true },
-    { "type": "valeurs", "visible": true },
     { "type": "billetterie", "visible": true },
+    { "type": "infos", "visible": true },
+    { "type": "valeurs", "visible": true },
+    { "type": "projet", "visible": true },
+    { "type": "partenaires", "visible": true },
     {
       "type": "benevoles",
       "visible": true,
@@ -16,6 +17,7 @@
       "bouton_lien": "",
       "photo": "assets/img/p022.jpg"
     },
+    { "type": "replay", "visible": true },
     {
       "type": "presse",
       "visible": true,
@@ -24,8 +26,6 @@
       "texte": "Tu veux couvrir le Speed, shooter les pilotes ou filmer la course ? Envoie-nous ta demande d'accréditation avec ton média, ton projet et quelques exemples de ton travail.",
       "bouton_texte": "Demander une accréditation",
       "bouton_lien": ""
-    },
-    { "type": "projet", "visible": true },
-    { "type": "partenaires", "visible": true }
+    }
   ]
 }
