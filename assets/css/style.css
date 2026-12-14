@@ -429,3 +429,4 @@ section[hidden], .checker-flat[hidden], nav li[hidden] { display: none !importan
 .lu-att-btn:hover{background:#fff;color:#000}.lu-att-btn2:hover{background:#fff;color:#000}
 .lu-att-btn:focus-visible,.lu-att-btn2:focus-visible{outline:3px solid #FF5500;outline-offset:3px}
 .pr .im-todo{background:#000;color:#F1FF00;padding:3px 8px;border-radius:4px}
+.txt-link{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.txt-link:hover{color:#FF5500}

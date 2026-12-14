@@ -4,43 +4,43 @@
   "cartes": [
     {
       "titre": "Accès & covoit'",
-      "resume": "Saint-Paul-du-Bois (49). Navettes, parkings et la ligne droite la plus rapide depuis Angers et Cholet.",
+      "resume": "Rue du Bois d'Anjou, Saint-Paul-du-Bois (49). 15 min de Cholet, 45 min d'Angers, 60 min de Nantes.",
       "photo": "assets/img/p603.jpg",
       "couleur": "bleu",
       "pictogramme": "triangle",
       "texte_pictogramme": "!!!",
       "intro": "",
       "lignes": [
-        { "titre": "Adresse", "texte": "Saint-Paul-du-Bois (49), Maine-et-Loire. Adresse exacte du site : [[à compléter]]." },
-        { "titre": "En voiture", "texte": "Depuis Angers ou Cholet, suivez les panneaux Speed à l’approche du village. Itinéraire détaillé : [[à compléter]]." },
-        { "titre": "Covoiturage", "texte": "La solution la plus rapide (et la plus fun) : moins de voitures, plus de place au paddock. Groupe de covoiturage : [[lien à ajouter]]." },
-        { "titre": "Navettes", "texte": "[[Points de départ, horaires et tarifs à compléter]]." },
-        { "titre": "Parking", "texte": "Parking à proximité du site. Conditions : [[à préciser]]." }
+        { "titre": "Adresse", "texte": "Rue du Bois d'Anjou, 49310 Saint-Paul-du-Bois. [Voir sur Google Maps ↗](https://maps.app.goo.gl/Vi9epReoQxUinUGZ7)" },
+        { "titre": "En voiture", "texte": "15 min de Cholet, 45 min d'Angers et 60 min de Nantes. [Lancer l'itinéraire ↗](https://maps.app.goo.gl/Vi9epReoQxUinUGZ7)" },
+        { "titre": "Covoiturage et navettes", "texte": "Les infos covoiturage et navettes arrivent bientôt. Suis-nous sur [Instagram ↗](https://www.instagram.com/speedfestivaloff/) pour être au courant dès qu'elles tombent." },
+        { "titre": "Parking", "texte": "Parking voitures et camions à proximité directe du site." }
       ],
       "horaires": [],
       "interdits": [],
       "bouton_texte": "Ouvrir le plan ↗",
-      "bouton_lien": "https://www.google.com/maps/search/?api=1&query=Saint-Paul-du-Bois%2C%20Maine-et-Loire"
+      "bouton_lien": "https://maps.app.goo.gl/Vi9epReoQxUinUGZ7"
     },
     {
       "titre": "Horaires",
-      "resume": "Ouverture des portes, premiers sets, dernier tour de piste. Tout le timing, sans pénalité.",
+      "resume": "Ouverture des portes, premiers départs, camping et sortie définitive. Tout le timing, sans pénalité.",
       "photo": "assets/img/p013.jpg",
       "couleur": "orange",
       "pictogramme": "hexagone",
       "texte_pictogramme": "00h",
       "intro": "",
       "horaires": [
-        { "jour": "Vendredi 27", "ouverture": "18h00", "premier_depart": "19h00 · Boiler Vroom", "fermeture": "03h00" },
-        { "jour": "Samedi 28", "ouverture": "18h00", "premier_depart": "19h00 · Boiler Vroom", "fermeture": "03h00" }
+        { "jour": "Vendredi 27", "ouverture": "18h00", "premier_depart": "18h00 · Boiler Vroom", "fermeture": "03h00" },
+        { "jour": "Samedi 28", "ouverture": "18h00", "premier_depart": "18h00 · Boiler Vroom", "fermeture": "03h00" }
       ],
       "lignes": [
-        { "titre": "Camping", "texte": "Horaires d’ouverture et de départ du camping : [[à compléter]]." },
-        { "titre": "Sortie définitive", "texte": "Entre le festival et le camping, la sortie est définitive : pas d’aller-retour une fois sorti." }
+        { "titre": "Premiers départs", "texte": "Les premiers départs sont donnés à 18h sur la Boiler Vroom." },
+        { "titre": "Camping", "texte": "Ouvert du vendredi 16h au dimanche 12h." },
+        { "titre": "Sortie définitive", "texte": "À partir de minuit, toute sortie du site est définitive." }
       ],
       "interdits": [],
-      "bouton_texte": "Voir la programmation →",
-      "bouton_lien": "#grille"
+      "bouton_texte": "",
+      "bouton_lien": ""
     },
     {
       "titre": "Camping",
@@ -52,9 +52,11 @@
       "intro": "",
       "lignes": [
         { "titre": "Le paddock", "texte": "Le camping des festivaliers : plante ta tente, recharge les batteries, repars en piste. Accès avec le Pass Weekend + Camping." },
-        { "titre": "Sortie définitive", "texte": "Une fois sorti du festival vers le camping, pas de retour sur le site le même soir." },
-        { "titre": "Interdits au camping", "texte": "Verres, boissons et nourriture apportées, gaz, réchauds et barbecue, sound systems." },
-        { "titre": "Sur place", "texte": "Sanitaires, points d’eau, horaires : [[à compléter]]." }
+        { "titre": "Horaires", "texte": "Ouvert du vendredi 16h au dimanche 12h." },
+        { "titre": "Sortie définitive", "texte": "À partir de minuit, toute sortie du site est définitive." },
+        { "titre": "Boissons et nourriture", "texte": "Autorisées au camping : ramène de quoi faire le plein." },
+        { "titre": "Interdits au camping", "texte": "Verres, gaz, réchauds et barbecue, sound systems." },
+        { "titre": "Sur place", "texte": "Douches, sanitaires et points d'eau directement sur le camping." }
       ],
       "horaires": [],
       "interdits": [],
@@ -71,7 +73,24 @@
       "intro": "Ce qui reste au garage. Les contrôles se font à l’entrée du site et du camping.",
       "lignes": [],
       "horaires": [],
-      "interdits": ["Couteaux et objets coupants", "Animaux", "Substances illicites et drogues", "Armes", "Projectiles potentiels", "Substances explosives ou inflammables", "Engins pyrotechniques", "Boissons et nourriture (camping)", "Drones, lasers et perches à selfies", "Gaz, réchauds et barbecue", "Sound systems", "Verres (camping)"],
+      "interdits": ["Couteaux et objets coupants", "Animaux", "Substances illicites et drogues", "Armes", "Projectiles potentiels", "Substances explosives ou inflammables", "Produits pyrotechniques", "Boissons et nourriture (hors camping)", "Drones, lasers et perches à selfies", "Gaz, réchauds et barbecue", "Sound systems", "Verres"],
+      "bouton_texte": "",
+      "bouton_lien": ""
+    },
+    {
+      "titre": "Cashless",
+      "resume": "Sur place, tout se paie en cashless. Recharge, paiement, remboursement : le mode d'emploi.",
+      "photo": "assets/img/p255.jpg",
+      "couleur": "rose",
+      "pictogramme": "rond",
+      "texte_pictogramme": "€",
+      "intro": "Au Speed, on paie en cashless sur place.",
+      "lignes": [
+        { "titre": "Recharger", "texte": "[[Où et comment recharger : en ligne avant le festival, sur place, moyens de paiement acceptés]]" },
+        { "titre": "Remboursement", "texte": "[[Comment récupérer le solde non utilisé après le festival]]" }
+      ],
+      "horaires": [],
+      "interdits": [],
       "bouton_texte": "",
       "bouton_lien": ""
     }

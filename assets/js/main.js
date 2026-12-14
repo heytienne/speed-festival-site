@@ -13,7 +13,14 @@
   /* ---------- Outils ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   /* Texte saisi dans le back-office : [[...]] = passage à compléter (surligné), retours à la ligne conservés */
-  function txt(s) { return esc(s).replace(/\[\[(.+?)\]\]/g, '<span class="im-todo">$1</span>').replace(/\n/g, '<br>'); }
+  function txt(s) {
+    return esc(s).replace(/\[\[(.+?)\]\]/g, '<span class="im-todo">$1</span>')
+      /* [texte du lien](https://…) devient un lien cliquable */
+      .replace(/\[([^\[\]]+)\]\(((?:https?:\/\/|mailto:|tel:|#)[^\s()]+)\)/g, function (m, label, href) {
+        return '<a class="txt-link" href="' + href + '"' + (/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + label + '</a>';
+      })
+      .replace(/\n/g, '<br>');
+  }
   function col(name, fallback) { return COULEURS[name] || (/^#[0-9a-f]{3,8}$/i.test(name || '') ? name : (fallback || '#FF5500')); }
   /* Les images envoyées par le back-office arrivent en « /assets/img/... » : on les rend relatives (le site vit dans un sous-dossier sur GitHub Pages) */
   function img(p) { return p ? String(p).replace(/^\/+/, '') : ''; }
@@ -375,7 +382,26 @@
         '<div style="padding: 20px; display: flex; flex-direction: column; gap: 8px;"><span class="t" style="font-size: clamp(28px, 2.6vw, 34px); font-weight: 900; text-transform: uppercase; line-height: .95;">' + esc(c.titre) + '</span><span style="font-size: 15px; line-height: 1.5;">' + txt(c.resume) + '</span><span class="info-more t">En savoir plus →</span></div></a>';
     }).join('');
   }
-  var NO = '<svg viewBox="0 0 110 110" width="64" height="64" aria-hidden="true"><circle cx="55" cy="55" r="50" fill="#00FF97" stroke="#000" stroke-width="7"></circle><path d="M20 20 L90 90" stroke="#000" stroke-width="7"></path></svg>';
+  /* Pictogrammes des objets interdits : choisis d'après les mots du libellé (le back-office n'a qu'à saisir le texte) */
+  var PICTOS = [
+    [/couteau|coupant/i, '<path d="M28 80 L68 40 L80 32 L74 46 L36 86 Z" fill="#000"></path><path d="M30 82 L20 92" stroke="#000" stroke-width="9" stroke-linecap="round"></path>'],
+    [/animau|chien|chat/i, '<circle cx="38" cy="44" r="7" fill="#000"></circle><circle cx="50" cy="34" r="7" fill="#000"></circle><circle cx="62" cy="34" r="7" fill="#000"></circle><circle cx="74" cy="44" r="7" fill="#000"></circle><ellipse cx="56" cy="66" rx="16" ry="13" fill="#000"></ellipse>'],
+    [/drogue|illicite/i, '<rect x="24" y="42" width="62" height="26" rx="4" fill="none" stroke="#000" stroke-width="4"></rect><text x="55" y="62" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="900" font-size="19">DRUGS</text>'],
+    [/arme/i, '<path d="M26 42 H82 V54 H52 L46 76 H33 L39 54 H26 Z" fill="#000"></path><path d="M52 54 h8 v8 h-8" fill="none" stroke="#000" stroke-width="3"></path>'],
+    [/projectile/i, '<path d="M42 30 H68 V80 H42 Z" fill="#000"></path><path d="M42 46 l10 6 l-10 6 l10 6" fill="none" stroke="#00FF97" stroke-width="4"></path>'],
+    [/explosi|inflammable/i, '<path d="M34 42 H72 V84 H34 Z" fill="#000"></path><path d="M40 42 l6 -10 h12" fill="none" stroke="#000" stroke-width="5"></path><path d="M53 78 c-10 -6 -4 -16 0 -22 c3 8 10 10 5 18 z" fill="#00FF97"></path>'],
+    [/pyrotechni|feu d.artifice|fus[ée]e/i, '<path d="M36 78 L66 48" stroke="#000" stroke-width="9" stroke-linecap="round"></path><path d="M62 40 L76 36 L72 50 Z" fill="#000"></path><path d="M78 28 l4 -6 M84 40 l7 -2 M70 26 l0 -7" stroke="#000" stroke-width="3" stroke-linecap="round"></path>'],
+    [/boisson|nourriture/i, '<rect x="40" y="32" width="30" height="48" rx="5" fill="#000"></rect><path d="M40 44 H70" stroke="#00FF97" stroke-width="3"></path><path d="M48 32 v-4 h14 v4" fill="none" stroke="#000" stroke-width="3"></path>'],
+    [/drone|laser|selfie/i, '<rect x="44" y="50" width="22" height="12" rx="3" fill="#000"></rect><path d="M44 52 L30 40 M66 52 L80 40 M44 60 L30 72 M66 60 L80 72" stroke="#000" stroke-width="4"></path><ellipse cx="30" cy="38" rx="10" ry="3" fill="#000"></ellipse><ellipse cx="80" cy="38" rx="10" ry="3" fill="#000"></ellipse><ellipse cx="30" cy="74" rx="10" ry="3" fill="#000"></ellipse><ellipse cx="80" cy="74" rx="10" ry="3" fill="#000"></ellipse>'],
+    [/gaz|r[ée]chaud|barbecue/i, '<rect x="40" y="40" width="30" height="44" rx="10" fill="#000"></rect><path d="M49 40 v-8 h12 v8" fill="#000"></path><path d="M46 30 h18" stroke="#000" stroke-width="4"></path>'],
+    [/sound|enceinte|son/i, '<rect x="36" y="28" width="38" height="56" rx="4" fill="#000"></rect><circle cx="55" cy="44" r="6" fill="#00FF97"></circle><circle cx="55" cy="66" r="11" fill="#00FF97"></circle><circle cx="55" cy="66" r="4" fill="#000"></circle>'],
+    [/verre|bouteille/i, '<path d="M50 26 H60 V40 L67 50 V84 H43 V50 L50 40 Z" fill="#000"></path><path d="M47 58 H63" stroke="#00FF97" stroke-width="3"></path>']
+  ];
+  function interdit(t) {
+    var p = PICTOS.filter(function (x) { return x[0].test(t); })[0];
+    return '<svg viewBox="0 0 110 110" width="64" height="64" aria-hidden="true"><circle cx="55" cy="55" r="50" fill="#00FF97" stroke="#000" stroke-width="7"></circle>' +
+      (p ? p[1] : '') + '<path d="M20 20 L90 90" stroke="#000" stroke-width="7"></path></svg>';
+  }
   function corpsPopup(c) {
     var h = '';
     if (c.intro) h += '<p class="im-v" style="margin:0;">' + txt(c.intro) + '</p>';
@@ -386,7 +412,7 @@
         }).join('') + '</tbody></table>';
     }
     (c.lignes || []).forEach(function (r) { h += '<div class="im-row"><span class="im-k">' + esc(r.titre) + '</span><div class="im-v">' + txt(r.texte) + '</div></div>'; });
-    if (c.interdits && c.interdits.length) h += '<div class="im-ban">' + c.interdits.map(function (t) { return '<div>' + NO + '<span>' + esc(t) + '</span></div>'; }).join('') + '</div>';
+    if (c.interdits && c.interdits.length) h += '<div class="im-ban">' + c.interdits.map(function (t) { return '<div>' + interdit(t) + '<span>' + esc(t) + '</span></div>'; }).join('') + '</div>';
     if (c.bouton_texte && url(c.bouton_lien)) {
       var interne = c.bouton_lien.charAt(0) === '#';
       h += '<div class="im-actions"><a class="im-btn' + (interne ? ' im-go' : '') + '" href="' + esc(url(c.bouton_lien)) + '"' + (interne ? '' : ' target="_blank" rel="noopener"') + '>' + esc(c.bouton_texte) + '</a></div>';

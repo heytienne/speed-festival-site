@@ -128,7 +128,7 @@
       <button type="button" class="icon-btn btn-danger" data-act="del" data-file="${file}" data-path="${path}" data-i="${i}" aria-label="${esc(delLabel || 'Supprimer')}">✕</button></div>`;
   }
   const card = (title, body, right) => `<section class="card"><div class="card-h"><h2>${title}</h2>${right || ''}</div><div class="card-b">${body}</div></section>`;
-  const TODO_HINT = 'Écris <b>[[à compléter]]</b> pour surligner un passage manquant sur le site.';
+  const TODO_HINT = 'Écris <b>[[à compléter]]</b> pour surligner un passage manquant sur le site, et <b>[texte du lien](https://…)</b> pour ajouter un lien.';
 
   /* ---------- Navigation ---------- */
   const ICO = {
@@ -407,7 +407,7 @@
         sub('horaires', 'horaire', 'Tableau des horaires', (p, k, n) => `<div class="mini-row four">${inp('infos', p + '.jour', '', { ph: 'Jour' })}${inp('infos', p + '.ouverture', '', { ph: 'Ouverture' })}${inp('infos', p + '.premier_depart', '', { ph: 'Premier départ' })}${inp('infos', p + '.fermeture', '', { ph: 'Fermeture' })}${mini(p, k, n, 'horaires')}</div>`) +
         sub('lignes', 'ligne', 'Rubriques', (p, k, n) => `<div class="mini-row" style="padding:10px;border:1px solid #EFEDE8;border-radius:10px"><div style="display:flex;flex-direction:column;gap:8px">${inp('infos', p + '.titre', '', { ph: 'Titre (ex. Parking)' })}${inp('infos', p + '.texte', '', { area: true, rows: 2, req: false })}</div>${mini(p, k, n, 'lignes')}</div>`) +
         `<p class="hint" style="margin:0">${TODO_HINT}</p>` +
-        sub('interdits', 'interdit', 'Liste d’objets interdits (pictos barrés)', (p, k, n) => `<div class="mini-row">${inp('infos', p, '', { ph: 'Objet interdit' })}${mini(p, k, n, 'interdits')}</div>`) +
+        sub('interdits', 'interdit', 'Liste d’objets interdits (le picto est choisi d’après les mots : couteau, animaux, drogue, arme, projectile, explosif, pyrotechnique, boisson, drone, gaz, sound system, verre)', (p, k, n) => `<div class="mini-row">${inp('infos', p, '', { ph: 'Objet interdit' })}${mini(p, k, n, 'interdits')}</div>`) +
         `<div class="g2">${inp('infos', P + 'bouton_texte', 'Bouton : texte')}${inp('infos', P + 'bouton_lien', 'Bouton : lien', { ph: 'https://… ou #billetterie' })}</div>`,
         `<button type="button" class="btn btn-sm btn-danger" data-act="del" data-file="infos" data-path="cartes" data-i="${i}">Supprimer la carte</button>`);
     }
