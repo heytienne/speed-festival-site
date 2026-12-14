@@ -98,7 +98,7 @@ $user = current_user();
   </main>
 <?php else: ?>
   <div id="app" data-csrf="<?= h($_SESSION['csrf']) ?>" data-sortie="?sortie=1&amp;t=<?= h($_SESSION['csrf']) ?>"><p class="boot">Chargement…</p></div>
-  <script src="assets/admin.js?v=5"></script>
+  <script src="assets/admin.js?v=6"></script>
 <?php endif; ?>
 </body>
 </html>

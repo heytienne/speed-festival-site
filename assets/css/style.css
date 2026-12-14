@@ -430,3 +430,63 @@ section[hidden], .checker-flat[hidden], nav li[hidden] { display: none !importan
 .lu-att-btn:focus-visible,.lu-att-btn2:focus-visible{outline:3px solid #FF5500;outline-offset:3px}
 .pr .im-todo{background:#000;color:#F1FF00;padding:3px 8px;border-radius:4px}
 .txt-link{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.txt-link:hover{color:#FF5500}
+
+/* ---------- Page Mentions légales ---------- */
+.ml-top{background:#000;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(14px,2.5vw,28px)}
+.ml-back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#FF5500;color:#000;text-decoration:none;font-size:20px;font-weight:900;text-transform:uppercase}
+.ml-back:hover{background:#fff;color:#000}
+.ml{max-width:860px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(16px,2.5vw,28px) clamp(56px,7vw,100px)}
+.ml-kick{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.12em;color:#FF5500}
+.ml-h1{margin:0 0 30px;font-size:clamp(52px,8vw,110px);line-height:.85;font-weight:900;font-style:italic;text-transform:uppercase}
+.ml-body{font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+.ml-body h3,.ml-body h4{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:900;text-transform:uppercase;line-height:1;margin:38px 0 12px;padding-top:14px;border-top:4px solid #000}
+.ml-body h3{margin-top:0}
+.ml-body h5,.ml-body h6{font-size:17px;font-weight:700;margin:22px 0 8px}
+.ml-body p,.ml-body ul{margin:0 0 12px}
+.ml-body a{color:#000;text-decoration-color:#FF5500;text-decoration-thickness:2px}
+
+/* ---------- Billetterie : sticker « Bientôt disponible » ---------- */
+#pass-list{position:relative}
+.bi-sticker{position:absolute;z-index:3;right:-6px;top:-34px;transform:rotate(8deg);background:#F1FF00;color:#000;border:4px solid #000;border-radius:999px;padding:10px 22px;font-size:clamp(22px,2.4vw,30px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;box-shadow:5px 5px 0 #000;white-space:nowrap;pointer-events:none}
+#pass-list.has-sticker{padding-top:34px !important}
+@media (max-width:560px){.bi-sticker{right:0;top:-24px;font-size:20px;padding:8px 16px}}
+
+/* ---------- Bloc « Nous contacter » (dans Le projet) ---------- */
+.ap-contact{margin-top:clamp(36px,4vw,56px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;background:#000;color:#fff;border-radius:14px;padding:clamp(22px,3vw,34px);box-shadow:0 0 0 6px #FF5500}
+.ap-contact[hidden]{display:none}
+.ap-contact-txt{flex:1 1 min(440px,100%);min-width:0}
+.ap-contact h3{margin:0 0 8px;font-size:clamp(34px,4vw,52px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.9}
+.ap-contact p{margin:0;font-size:16px;line-height:1.55;color:#ddd}
+.ap-contact .ap-kick{color:#FF5500;margin-bottom:6px}
+.ap-contact-btn{min-height:52px;padding:0 26px;border:0;border-radius:999px;background:#FF5500;color:#000;font-size:22px;font-weight:900;text-transform:uppercase;cursor:pointer}
+.ap-contact-btn:hover{background:#fff}
+.ap-contact-btn:focus-visible,.pr-btn:focus-visible{outline:3px solid #F1FF00;outline-offset:3px}
+button.pr-btn{border:0;cursor:pointer;font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+
+/* ---------- Fenêtre formulaire de contact ---------- */
+#contact-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.88);display:flex;align-items:flex-start;justify-content:center;padding:clamp(10px,3vw,40px);overflow-y:auto}
+#contact-modal[hidden]{display:none !important}
+.cf-card{position:relative;width:min(720px,100%);margin:auto 0;background:#FFF8E6;border:5px solid #000;border-radius:12px;box-shadow:0 0 0 8px #FF5500,14px 14px 0 8px #000;padding:clamp(22px,3vw,34px);font-family:Inter,system-ui,sans-serif;color:#000}
+.cf-card .am-close{--am-color:#FF5500}
+.cf-title{margin:4px 0 20px;font-size:clamp(40px,5vw,64px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.9;padding-right:120px}
+.cf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cf-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.cf-grid .cf-field{margin-bottom:0}
+.cf-field label,.cf-types legend{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.cf-field input,.cf-field textarea{font:inherit;font-size:16px;border:3px solid #000;border-radius:8px;background:#fff;padding:10px 12px;min-height:48px;width:100%;box-sizing:border-box;color:#000}
+.cf-field textarea{min-height:120px;resize:vertical}
+.cf-field input:focus,.cf-field textarea:focus{outline:3px solid #FF5500;outline-offset:1px}
+.cf-types{border:0;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.cf-types legend{margin-bottom:8px;padding:0}
+.cf-types label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:3px solid #000;border-radius:999px;background:#fff;font-weight:700;cursor:pointer}
+.cf-types label:has(input:checked){background:#000;color:#fff}
+.cf-types input{accent-color:#FF5500;width:18px;height:18px;margin:0}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-rgpd{margin:4px 0 10px;font-size:13px;line-height:1.5;color:#444}
+.cf-status{margin:0 0 12px;font-weight:700;min-height:1.2em}
+.cf-status.is-err{color:#B42318}
+.cf-status.is-ok{color:#14774A}
+.cf-submit{min-height:54px;padding:0 30px;border:4px solid #000;border-radius:999px;background:#FF5500;color:#000;font-size:24px;font-weight:900;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 #000}
+.cf-submit:hover{background:#000;color:#fff}
+.cf-submit:disabled{opacity:.5;cursor:default}
+@media (max-width:560px){.cf-grid{grid-template-columns:minmax(0,1fr)}.cf-title{padding-right:0;margin-top:48px}}

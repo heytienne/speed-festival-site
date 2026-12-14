@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/img/s-orange.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=17">
+<link rel="stylesheet" href="assets/css/style.css?v=18">
 </head>
 <body>
 <div style="background: #FF5500; padding: clamp(6px, 1.2vw, 14px); font-family: Inter, system-ui, sans-serif; color: #000;">
@@ -94,7 +94,7 @@
         <div class="splat" style="position: absolute; right: -20px; top: -8px; width: 60%; height: 90px; opacity: .9;"></div>
         <div class="t plaque-u cta-title" style="position: relative; text-align: center; font-size: clamp(36px, 4vw, 52px); font-weight: 900; font-style: italic; padding: 10px 0 12px; line-height: 1;">BILLETTERIE</div>
         <div class="bar cta-bar" style="position: relative; background: #000; color: #FF5500; padding: 7px 14px; font-size: clamp(12px, 1.1vw, 14px); font-weight: 500;">
-          <span data-c="billetterie.hero_sous_titre">→ PASS WEEKEND + CAMPING</span><span class="cta-stars">★★★</span><span data-c="billetterie.hero_statut">OUVERTE</span>
+          <span data-c="billetterie.hero_sous_titre">→ PASS WEEKEND + CAMPING</span><span class="cta-stars">★★★</span><span data-c="billetterie.hero_statut">BIENTÔT</span>
         </div>
       </a>
     </div>
@@ -205,7 +205,7 @@
     <div class="dots-w" style="position: absolute; inset: 0; opacity: .5;"></div>
     <div style="position: relative; max-width: 1240px; margin: 0 auto;">
       <p style="margin: 0 0 6px; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; letter-spacing: .12em;" data-c="infos.surtitre">→ AVANT DE PRENDRE LA PISTE</p>
-      <h2 class="t" style="margin: 0 0 clamp(30px, 4vw, 50px); font-size: clamp(56px, 8.5vw, 120px); line-height: .85; font-weight: 900; font-style: italic; text-transform: uppercase; color: #fff; -webkit-text-stroke: clamp(2px, .25vw, 3px) #000;" data-c="infos.titre">Briefing pilotes</h2>
+      <h2 class="t" style="margin: 0 0 clamp(30px, 4vw, 50px); font-size: clamp(56px, 8.5vw, 120px); line-height: .85; font-weight: 900; font-style: italic; text-transform: uppercase; color: #fff; -webkit-text-stroke: clamp(2px, .25vw, 3px) #000;" data-c="infos.titre">Briefing des speedos</h2>
       <div id="info-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 22px;">
         <a href="#infos" class="info-card" data-info="acces" aria-haspopup="dialog" style="text-decoration: none; color: #000; background: #fff; border: 4px solid #000; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;">
           <div style="position: relative; height: 170px; border-bottom: 4px solid #000;"><img src="assets/img/p603.jpg" alt="Le site du festival en journée" class="ph">
@@ -272,6 +272,16 @@
         <ol class="ap-track" id="ap-etapes" aria-label="Les grandes étapes du Speed Festival"></ol>
       </div>
       <div class="ap-chap" id="ap-chapitres"></div>
+
+      <!-- Nous contacter : ouvre le formulaire de contact -->
+      <div class="ap-contact" id="contact">
+        <div class="ap-contact-txt">
+          <p class="ap-kick">→ NOUS CONTACTER</p>
+          <h3 class="t" id="ct-titre">Une question ? Un projet ?</h3>
+          <p id="ct-texte">Une question, une idée, une envie de partenariat ? Envoie-nous un message, l'équipe te répond au plus vite.</p>
+        </div>
+        <button type="button" class="t ap-contact-btn" data-contact="contact" id="ct-bouton">Nous écrire →</button>
+      </div>
     </div>
   </section>
 
@@ -381,8 +391,8 @@
       <div class="t" style="display: flex; flex-direction: column; gap: 4px; font-size: 24px; font-weight: 700; text-transform: uppercase;">
         <a class="navlink" href="#billetterie" style="min-height: 40px; display: flex; align-items: center;">Billetterie</a>
         <a class="navlink" href="#infos" style="min-height: 40px; display: flex; align-items: center;">FAQ</a>
-        <a class="navlink" href="#" data-href="general.lien_contact" style="min-height: 40px; display: flex; align-items: center;">Contact</a>
-        <a class="navlink" href="#" data-href="general.lien_mentions" style="min-height: 40px; display: flex; align-items: center;">Mentions légales</a>
+        <a class="navlink" href="#contact" data-contact="contact" style="min-height: 40px; display: flex; align-items: center;">Contact</a>
+        <a class="navlink" href="mentions-legales.html" style="min-height: 40px; display: flex; align-items: center;">Mentions légales</a>
       </div>
       <div class="ft-social">
         <p class="t ft-social-t">Suis la course en direct</p>
@@ -401,14 +411,43 @@
 </div>
 </div>
 
-<!-- Fiche info (s'ouvre au clic sur une carte « Briefing pilotes ») -->
+<!-- Formulaire de contact (contact, photo, vidéo, presse) -->
+<div id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cf-title">
+  <div class="cf-card">
+    <button type="button" id="cf-close" class="t am-close" aria-label="Fermer le formulaire">FERMER ✕</button>
+    <p class="am-kicker">→ NOUS CONTACTER</p>
+    <h2 class="t cf-title" id="cf-title">Écris-nous</h2>
+    <form id="cf-form" novalidate>
+      <div class="cf-grid">
+        <div class="cf-field"><label for="cf-prenom">Prénom</label><input id="cf-prenom" name="prenom" autocomplete="given-name" required maxlength="80"></div>
+        <div class="cf-field"><label for="cf-nom">Nom</label><input id="cf-nom" name="nom" autocomplete="family-name" required maxlength="80"></div>
+        <div class="cf-field"><label for="cf-email">E-mail</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+        <div class="cf-field"><label for="cf-tel">Téléphone</label><input id="cf-tel" name="tel" type="tel" autocomplete="tel" required maxlength="25"></div>
+      </div>
+      <fieldset class="cf-types">
+        <legend>Type de demande</legend>
+        <label><input type="radio" name="type" value="contact" checked> Contact</label>
+        <label><input type="radio" name="type" value="photo"> Photo</label>
+        <label><input type="radio" name="type" value="video"> Vidéo</label>
+        <label><input type="radio" name="type" value="presse"> Presse</label>
+      </fieldset>
+      <div class="cf-field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" required maxlength="4000"></textarea></div>
+      <div class="cf-hp" aria-hidden="true"><label for="cf-site">Ne pas remplir</label><input id="cf-site" name="site_web" tabindex="-1" autocomplete="off"></div>
+      <p class="cf-rgpd">Tes coordonnées servent uniquement à te répondre. Elles nous sont envoyées par e-mail et ne sont pas conservées sur le site. Voir les <a href="mentions-legales.html">mentions légales</a>.</p>
+      <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+      <button type="submit" class="t cf-submit" id="cf-submit">Envoyer →</button>
+    </form>
+  </div>
+</div>
+
+<!-- Fiche info (s'ouvre au clic sur une carte « Briefing des speedos ») -->
 <div id="info-modal" hidden role="dialog" aria-modal="true" aria-labelledby="im-title">
   <div class="im-card">
     <button type="button" id="im-close" class="t am-close" aria-label="Fermer">FERMER ✕</button>
     <div class="im-head">
       <div class="im-photo" id="im-photo"></div>
       <div class="im-headtxt">
-        <p class="am-kicker">→ BRIEFING PILOTES</p>
+        <p class="am-kicker">→ BRIEFING DES SPEEDOS</p>
         <h2 class="t im-title" id="im-title"></h2>
       </div>
     </div>
@@ -440,6 +479,6 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=13"></script>
+<script src="assets/js/main.js?v=14"></script>
 </body>
 </html>

@@ -72,7 +72,7 @@
   const HEX = Object.fromEntries(COUL.concat(FONDS).map((c) => [c[0], c[2]]));
   const SCENES = { arena: ['Speed Arena', '#FF5500'], boiler: ['Boiler Vroom', '#00FF97'] };
   const BLOCS = {
-    'compte-a-rebours': { t: 'Compte à rebours', ic: '⏱' }, programmation: { t: 'Grille de départ', ic: '🏁' }, infos: { t: 'Briefing pilotes', ic: 'ℹ' },
+    'compte-a-rebours': { t: 'Compte à rebours', ic: '⏱' }, programmation: { t: 'Grille de départ', ic: '🏁' }, infos: { t: 'Briefing des speedos', ic: 'ℹ' },
     replay: { t: 'Le replay', ic: '📷' }, projet: { t: 'Le tour de piste (projet)', ic: '🛣' }, valeurs: { t: 'Le code de la route (valeurs)', ic: '⚠' }, billetterie: { t: 'Billetterie', ic: '🎟' }, benevoles: { t: 'Rejoins le stand', ic: '🙋' }, presse: { t: 'Zone média (presse, photo, vidéo)', ic: '📸' }, partenaires: { t: 'Partenaires', ic: '🤝' },
     'texte-libre': { t: 'Bloc texte + image', ic: '¶', libre: true, d: 'Titre, texte, image et bouton, sur le fond de ton choix.' },
     annonce: { t: 'Bandeau annonce', ic: '📣', libre: true, d: 'Un message court et voyant, avec un bouton.' }
@@ -209,7 +209,7 @@
       { t: 'Logos partenaires', d: Math.min((S.c.partenaires.logos || []).length, 1), n: 1, r: 'partenaires', note: (S.c.partenaires.logos || []).length ? '' : 'Aucun logo' },
       { t: 'E-mail partenariats', d: S.c.partenaires.email ? 1 : 0, n: 1, r: 'partenaires' },
       { t: 'Lien d’inscription bénévoles', d: ben.bouton_lien ? 1 : 0, n: 1, r: 'benevoles' },
-      { t: 'Contact presse / photo / vidéo', d: ((S.c.accueil.blocs || []).find((b) => b.type === 'presse') || {}).bouton_lien ? 1 : 0, n: 1, r: 'pages/presse' },
+      { t: 'Adresse de réception du formulaire de contact', d: S.c.general.email_contact ? 1 : 0, n: 1, r: 'reglages' },
       { t: 'Annonce de la line-up', d: S.c.programmation.annoncee === false ? 0 : 1, n: 1, r: 'programmation', note: S.c.programmation.annoncee === false ? 'Message d’attente affiché' : '' }
     ];
   }
@@ -269,7 +269,8 @@
     if (cur === 'tete') return card('Bandeau & en-tête', inp('general', 'dates_bandeau', 'Dates (bandeau)') + inp('general', 'lieu', 'Lieu') +
       `<div class="g2">${inp('general', 'hexagone_jours', 'Hexagone : jours')}${inp('general', 'hexagone_mois', 'Hexagone : mois')}</div>` + inp('general', 'accroche', 'Accroche sous le logo') +
       `<div class="g2">${inp('billetterie', 'hero_sous_titre', 'Plaque billetterie : texte')}${inp('billetterie', 'hero_statut', 'Plaque billetterie : statut')}</div>`);
-    if (cur === 'pied') return card('Pied de page', inp('general', 'pied_de_page', 'Texte') + inp('general', 'lien_contact', 'Lien « Contact »', { ph: 'https://… ou mailto:…' }) + inp('general', 'lien_mentions', 'Lien « Mentions légales »', { ph: 'https://…' }));
+    if (cur === 'pied') return card('Pied de page', inp('general', 'pied_de_page', 'Texte') + inp('general', 'lien_instagram', 'Lien Instagram', { ph: 'https://www.instagram.com/…' }) +
+      '<p class="hint" style="margin:0">« Contact » ouvre le formulaire de contact, « Mentions légales » la page dédiée.</p>');
     const b = (S.c.accueil.blocs || [])[cur];
     if (!b) return card('Inspecteur', '<p class="empty-state">Sélectionne un bloc pour le modifier.</p>');
     const P = 'blocs.' + cur + '.', meta = BLOCS[b.type] || { t: b.type };
@@ -288,7 +289,7 @@
       case 'benevoles': body = inp('accueil', P + 'surtitre', 'Surtitre') + inp('accueil', P + 'titre', 'Titre') + inp('accueil', P + 'texte', 'Texte', { area: true, rows: 3 }) +
         `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'Lien du formulaire', { req: true, ph: 'https://…' })}</div>` + imgField('accueil', P + 'photo', 'Photo'); break;
       case 'presse': body = inp('accueil', P + 'surtitre', 'Surtitre') + inp('accueil', P + 'titre', 'Titre') + inp('accueil', P + 'texte', 'Texte', { area: true, rows: 3 }) +
-        `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'E-mail ou lien du formulaire', { req: true, ph: 'presse@… ou https://…', hint: 'Une adresse e-mail seule ouvre la messagerie.' })}</div>`; break;
+        inp('accueil', P + 'bouton_texte', 'Texte du bouton', { hint: 'Le bouton ouvre le formulaire de contact (type « Presse » présélectionné). Les messages arrivent à l’adresse indiquée dans Réglages.' }); break;
       case 'texte-libre': body = seg('accueil', P + 'fond', 'Fond', FONDS) + inp('accueil', P + 'surtitre', 'Surtitre', { ph: '→ NOUVEAUTÉ 2027' }) + inp('accueil', P + 'titre', 'Titre') + inp('accueil', P + 'texte', 'Texte', { area: true, hint: TODO_HINT }) +
         imgField('accueil', P + 'image', 'Image (facultative)') + `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'Lien du bouton', { ph: 'https://… ou #billetterie' })}</div>`; break;
       case 'annonce': body = seg('accueil', P + 'fond', 'Fond', FONDS) + inp('accueil', P + 'texte', 'Message') + `<div class="g2">${inp('accueil', P + 'bouton_texte', 'Texte du bouton')}${inp('accueil', P + 'bouton_lien', 'Lien du bouton', { ph: 'https://… ou #billetterie' })}</div>`; break;
@@ -380,7 +381,8 @@
     }).join('');
     return `<div class="split"><div style="display:flex;flex-direction:column;gap:20px">
         ${card('Vente en ligne', inp('billetterie', 'lien', 'Lien de la billetterie', { req: true, ph: 'https://…', hint: 'Plateforme de vente (HelloAsso, Weezevent…). Utilisé par tous les pass sans lien propre.' }) +
-          `<div class="g2">${inp('billetterie', 'hero_sous_titre', 'Plaque d’accueil : texte')}${inp('billetterie', 'hero_statut', 'Plaque d’accueil : statut', { ph: 'OUVERTE' })}</div>`)}
+          `<div class="g2">${inp('billetterie', 'hero_sous_titre', 'Plaque d’accueil : texte')}${inp('billetterie', 'hero_statut', 'Plaque d’accueil : statut', { ph: 'OUVERTE' })}</div>` +
+          inp('billetterie', 'sticker', 'Sticker sur les pass', { ph: 'Bientôt disponible', hint: 'Vide : pas de sticker.' }))}
         <section class="card"><div class="card-h"><h2>Pass</h2><button type="button" class="btn" data-act="add" data-file="billetterie" data-path="pass" data-tpl="pass">+ Ajouter un pass</button></div><div class="items">${items || '<p class="empty-state">Aucun pass.</p>'}</div></section>
         ${card('Section du site', inp('billetterie', 'titre', 'Titre') + inp('billetterie', 'texte', 'Texte', { area: true, rows: 3 }) + imgField('billetterie', 'photo', 'Photo'))}
       </div><div class="sticky">${card('Aperçu des plaques', `<div class="preview-zone" id="pass-preview">${passPreview()}</div><p class="hint" style="margin:0">Les champs vides sont surlignés en jaune.</p>`)}</div></div>`;
@@ -411,7 +413,7 @@
         `<div class="g2">${inp('infos', P + 'bouton_texte', 'Bouton : texte')}${inp('infos', P + 'bouton_lien', 'Bouton : lien', { ph: 'https://… ou #billetterie' })}</div>`,
         `<button type="button" class="btn btn-sm btn-danger" data-act="del" data-file="infos" data-path="cartes" data-i="${i}">Supprimer la carte</button>`);
     }
-    return `<div class="split split-infos"><section class="card" style="align-self:start"><div class="card-h"><h2>Cartes « Briefing pilotes »</h2></div><div class="blist">${list}</div>
+    return `<div class="split split-infos"><section class="card" style="align-self:start"><div class="card-h"><h2>Cartes « Briefing des speedos »</h2></div><div class="blist">${list}</div>
         <div style="padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-act="add" data-file="infos" data-path="cartes" data-tpl="carte">+ Ajouter une carte</button>
         ${c ? `<button type="button" class="icon-btn" data-act="up" data-file="infos" data-path="cartes" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Monter la carte">↑</button><button type="button" class="icon-btn" data-act="down" data-file="infos" data-path="cartes" data-i="${i}" ${i === C.length - 1 ? 'disabled' : ''} aria-label="Descendre la carte">↓</button>` : ''}</div></section>
       <div>${ed}</div></div>`;
@@ -454,7 +456,9 @@
       card('Section « Nos valeurs »', `<div class="g2">${inp('apropos', 'valeurs_surtitre', 'Surtitre')}${inp('apropos', 'valeurs_titre', 'Titre')}</div>` + inp('apropos', 'valeurs_intro', 'Introduction', { area: true, rows: 2 })) +
       `<section class="card"><div class="card-h"><h2>Valeurs (${V.length})</h2>${add('valeurs', 'valeur', '+ Ajouter une valeur')}</div><div class="items">${vals || '<p class="empty-state">Aucune valeur.</p>'}</div></section>` +
       card('Encadré « Un souci sur le site ? »', inp('apropos', 'aide_titre', 'Titre (vide = encadré masqué)') + inp('apropos', 'aide_texte', 'Texte', { area: true, rows: 3, req: true, hint: TODO_HINT }) +
-        `<div class="g2">${inp('apropos', 'aide_bouton_texte', 'Texte du bouton')}${inp('apropos', 'aide_bouton_lien', 'Lien du bouton', { req: true, ph: 'mailto:… ou https://…' })}</div>`);
+        `<div class="g2">${inp('apropos', 'aide_bouton_texte', 'Texte du bouton (facultatif)')}${inp('apropos', 'aide_bouton_lien', 'Lien du bouton', { ph: 'mailto:… ou https://…' })}</div>`) +
+      card('Bloc « Nous contacter »', sw('apropos', 'contact_visible', 'Afficher le bloc', true) + inp('apropos', 'contact_titre', 'Titre') + inp('apropos', 'contact_texte', 'Texte', { area: true, rows: 2 }) +
+        inp('apropos', 'contact_bouton', 'Texte du bouton', { hint: 'Le bouton ouvre le formulaire de contact.' }));
   };
 
   /* ---------- Écran : partenaires ---------- */
@@ -475,7 +479,8 @@
       ${card('Édition', `<div class="g2">${inp('general', 'dates_bandeau', 'Dates affichées', { ph: '28/29 AOÛT 2027' })}${inp('general', 'lieu', 'Lieu')}</div>` +
         inp('general', 'depart', 'Ouverture des portes (compte à rebours, heure de Paris)', { type: 'datetime-local', req: true }) + inp('general', 'depart_texte', 'Date affichée sous le compte à rebours') +
         `<div class="g2">${inp('general', 'hexagone_jours', 'Hexagone : jours')}${inp('general', 'hexagone_mois', 'Hexagone : mois')}</div>` + inp('general', 'accroche', 'Accroche'))}
-      ${card('Pied de page', inp('general', 'pied_de_page', 'Texte') + inp('general', 'lien_contact', 'Lien « Contact »', { ph: 'mailto:… ou https://…' }) + inp('general', 'lien_mentions', 'Lien « Mentions légales »') + inp('general', 'lien_instagram', 'Lien Instagram', { ph: 'https://www.instagram.com/…', hint: 'Bouton « Suivre sur Instagram » du pied de page et du message d’attente de la line-up.' }))}
+      ${card('Formulaire de contact', inp('general', 'email_contact', 'Adresse qui reçoit les messages', { type: 'email', req: true, ph: 'contact@speedfestival.fr', hint: 'Formulaire « Nous contacter », zone média et lien Contact du pied de page.' }))}
+      ${card('Pied de page', inp('general', 'pied_de_page', 'Texte') + inp('general', 'lien_instagram', 'Lien Instagram', { ph: 'https://www.instagram.com/…', hint: 'Bouton « Suivre sur Instagram » du pied de page et du message d’attente de la line-up.' }))}
       </div><div style="display:flex;flex-direction:column;gap:20px">
       <section class="card"><div class="card-h"><h2>Équipe</h2></div><div>${team}</div>
         <form class="card-b" data-form="member" style="border-top:1px solid #EFEDE8"><strong>Ajouter un membre</strong><div class="g2"><div class="field"><label for="m-nom">Nom</label><input class="inp" id="m-nom" name="nom" required maxlength="60"></div><div class="field"><label for="m-login">Identifiant</label><input class="inp" id="m-login" name="login" required autocapitalize="none"></div></div>

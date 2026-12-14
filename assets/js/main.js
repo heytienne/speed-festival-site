@@ -326,7 +326,9 @@
         '<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 18px;"><span class="t plaque-u" style="font-size: clamp(32px, 3vw, 40px); font-weight: 900; font-style: italic; text-transform: uppercase;">' + esc(p.nom) + '</span><span class="t" style="font-size: clamp(26px, 2.4vw, 32px); font-weight: 900;">' + prix(p) + '</span></div>' +
         '<div style="background: #000; color: ' + c + '; padding: 6px 18px; font-size: 14px;">' + esc(p.bandeau) + '</div></a>';
     }).join('') + '</div>';
-    $('pass-list').innerHTML = html;
+    var st = String(b.sticker || '').trim();
+    $('pass-list').innerHTML = (st ? '<div class="t bi-sticker" role="note">' + esc(st) + '</div>' : '') + html;
+    $('pass-list').classList.toggle('has-sticker', !!st);
   }
 
   /* ---------- Replay + visionneuse ---------- */
@@ -362,7 +364,7 @@
     else if (e.key === 'ArrowRight') show(cur + 1);
   });
 
-  /* ---------- Briefing pilotes : cartes + popups ---------- */
+  /* ---------- Briefing des speedos : cartes + popups ---------- */
   function picto(c) {
     var fill = col(c.couleur), t = esc(c.texte_pictogramme || '');
     switch (c.pictogramme) {
@@ -490,6 +492,11 @@
     $('ap-aide').innerHTML = a.aide_titre ? '<strong class="t">' + esc(a.aide_titre) + '</strong><span>' + txt(a.aide_texte) + '</span>' +
       (a.aide_bouton_texte && lien ? '<a href="' + esc(lien) + '"' + (/^https?:/.test(lien) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(a.aide_bouton_texte) + '</a>' : '') : '';
     $('ap-aide').hidden = !a.aide_titre;
+    /* Bloc « Nous contacter » du projet */
+    if (a.contact_titre) $('ct-titre').textContent = a.contact_titre;
+    if (a.contact_texte) $('ct-texte').innerHTML = txt(a.contact_texte);
+    if (a.contact_bouton) $('ct-bouton').textContent = a.contact_bouton;
+    $('contact').hidden = a.contact_visible === false;
   }
 
   /* ---------- Zone média : photographes, vidéastes, presse ---------- */
@@ -497,13 +504,59 @@
     if (p.surtitre) $('presse').querySelector('[data-c="presse.surtitre"]').textContent = p.surtitre;
     if (p.titre) $('presse').querySelector('[data-c="presse.titre"]').textContent = p.titre;
     if (p.texte) $('pr-texte').innerHTML = txt(p.texte);
-    var brut = String(p.bouton_lien || '').trim();
-    /* une simple adresse e-mail devient un lien mailto */
-    var lien = /^[^\s:#\/@]+@[^\s@\/]+\.[a-z]{2,}$/i.test(brut) ? 'mailto:' + brut : url(brut);
-    $('pr-action').innerHTML = lien
-      ? '<a class="t pr-btn" href="' + esc(lien) + '"' + (/^https?:/.test(lien) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.bouton_texte || 'Nous contacter') + ' →</a>'
-      : '<p class="pr-p"><span class="im-todo">E-mail ou formulaire de contact presse à compléter</span></p>';
+    /* Le bouton ouvre le formulaire de contact, type « presse » présélectionné */
+    $('pr-action').innerHTML = '<button type="button" class="t pr-btn" data-contact="presse">' + esc(p.bouton_texte || 'Demander une accréditation') + ' →</button>';
   }
+
+  /* ---------- Formulaire de contact ----------
+     Envoi à contact.php (serveur PHP, chez OVH). Si le serveur ne sait pas traiter le formulaire
+     (version de démonstration sur GitHub Pages, panne), la messagerie s'ouvre avec le message prérempli. */
+  var EMAIL_CONTACT = 'contact@speedfestival.fr';
+  var cm = $('contact-modal'), cf = $('cf-form'), cfOpener = null;
+  var TYPES = { contact: 'Contact', photo: 'Photo', video: 'Vidéo', presse: 'Presse' };
+  function openContact(type, opener) {
+    cfOpener = opener;
+    var r = cf.querySelector('input[name="type"][value="' + (TYPES[type] ? type : 'contact') + '"]'); if (r) r.checked = true;
+    $('cf-title').textContent = type === 'presse' || type === 'photo' || type === 'video' ? 'Demande d’accréditation' : 'Écris-nous';
+    $('cf-status').textContent = ''; $('cf-status').className = 'cf-status';
+    cm.hidden = false; document.body.style.overflow = 'hidden';
+    $('cf-prenom').focus();
+  }
+  function closeContact() { cm.hidden = true; document.body.style.overflow = ''; if (cfOpener) cfOpener.focus(); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-contact]'); if (!b) return;
+    e.preventDefault(); openContact(b.getAttribute('data-contact'), b);
+  });
+  $('cf-close').addEventListener('click', closeContact);
+  cm.addEventListener('click', function (e) { if (e.target === cm) closeContact(); });
+  document.addEventListener('keydown', function (e) { if (!cm.hidden && e.key === 'Escape') closeContact(); });
+  function cfStatus(msg, type) { var s = $('cf-status'); s.textContent = msg; s.className = 'cf-status' + (type ? ' is-' + type : ''); }
+  function cfMailto(d) {
+    var corps = 'Type : ' + TYPES[d.type] + '\nPrénom : ' + d.prenom + '\nNom : ' + d.nom + '\nE-mail : ' + d.email + '\nTéléphone : ' + d.tel + '\n\n' + d.message;
+    location.href = 'mailto:' + EMAIL_CONTACT + '?subject=' + encodeURIComponent('[Site Speed] ' + TYPES[d.type] + ' — ' + d.prenom + ' ' + d.nom) + '&body=' + encodeURIComponent(corps);
+  }
+  cf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = new FormData(cf), d = {};
+    ['prenom', 'nom', 'email', 'tel', 'type', 'message', 'site_web'].forEach(function (k) { d[k] = String(f.get(k) || '').trim(); });
+    var manque = [];
+    if (!d.prenom) manque.push('prénom'); if (!d.nom) manque.push('nom');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) manque.push('e-mail valide');
+    if (!/^[0-9 +().-]{6,25}$/.test(d.tel)) manque.push('téléphone');
+    if (d.message.length < 5) manque.push('message');
+    if (manque.length) { cfStatus('Il manque : ' + manque.join(', ') + '.', 'err'); return; }
+    var btn = $('cf-submit'); btn.disabled = true; cfStatus('Envoi en cours…');
+    fetch('contact.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }, function () { return { ok: false, j: null }; }); })
+      .then(function (res) {
+        if (res.ok && res.j && res.j.ok) { cf.reset(); cfStatus('Message envoyé ! On te répond au plus vite.', 'ok'); return; }
+        if (res.j && res.j.erreur && !res.j.repli) { cfStatus(res.j.erreur, 'err'); return; }
+        cfStatus('Ta messagerie s’ouvre avec le message prérempli : il ne reste qu’à l’envoyer à ' + EMAIL_CONTACT + '.', 'ok');
+        cfMailto(d);
+      })
+      .catch(function () { cfStatus('Ta messagerie s’ouvre avec le message prérempli : il ne reste qu’à l’envoyer à ' + EMAIL_CONTACT + '.', 'ok'); cfMailto(d); })
+      .finally(function () { btn.disabled = false; });
+  });
 
   /* ---------- Lancement ---------- */
   charger().then(function (d) {
@@ -515,6 +568,7 @@
     replay(d.replay);
     infos(d.infos);
     partenaires(d.partenaires);
+    if (d.general.email_contact) EMAIL_CONTACT = d.general.email_contact;
     apropos(d.apropos);
     presse(d.presse);
     document.documentElement.classList.add('contenus-ok');
