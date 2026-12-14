@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/img/s-orange.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=18">
+<link rel="stylesheet" href="assets/css/style.css?v=20">
 </head>
 <body>
 <div style="background: #FF5500; padding: clamp(6px, 1.2vw, 14px); font-family: Inter, system-ui, sans-serif; color: #000;">
@@ -198,15 +198,21 @@
     </div>
   </section>
 
-  <div class="checker-flat" data-suit="programmation" aria-hidden="true" style="height: clamp(26px, 3vw, 42px);"></div>
+  <div class="damier" data-suit="programmation" aria-hidden="true"></div>
 
   <!-- INFOS PRATIQUES -->
   <section id="infos" style="position: relative; background: #FF5500; padding: clamp(56px, 7vw, 90px) clamp(16px, 2.5vw, 28px); overflow: hidden;">
     <div class="dots-w" style="position: absolute; inset: 0; opacity: .5;"></div>
     <div style="position: relative; max-width: 1240px; margin: 0 auto;">
       <p style="margin: 0 0 6px; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; letter-spacing: .12em;" data-c="infos.surtitre">→ AVANT DE PRENDRE LA PISTE</p>
-      <h2 class="t" style="margin: 0 0 clamp(30px, 4vw, 50px); font-size: clamp(56px, 8.5vw, 120px); line-height: .85; font-weight: 900; font-style: italic; text-transform: uppercase; color: #fff; -webkit-text-stroke: clamp(2px, .25vw, 3px) #000;" data-c="infos.titre">Briefing des speedos</h2>
-      <div id="info-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 22px;">
+      <div class="ic-head">
+        <h2 class="t" style="margin: 0; font-size: clamp(56px, 8.5vw, 120px); line-height: .85; font-weight: 900; font-style: italic; text-transform: uppercase; color: #fff; -webkit-text-stroke: clamp(2px, .25vw, 3px) #000;" data-c="infos.titre">Briefing des speedos</h2>
+        <div class="ic-nav">
+          <button type="button" class="ca-arrow" id="ic-prev" aria-label="Infos précédentes" aria-controls="info-cards"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+          <button type="button" class="ca-arrow" id="ic-next" aria-label="Infos suivantes" aria-controls="info-cards"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+        </div>
+      </div>
+      <div id="info-cards" class="ic-track" role="region" aria-label="Infos pratiques (faire défiler)" tabindex="0">
         <a href="#infos" class="info-card" data-info="acces" aria-haspopup="dialog" style="text-decoration: none; color: #000; background: #fff; border: 4px solid #000; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;">
           <div style="position: relative; height: 170px; border-bottom: 4px solid #000;"><img src="assets/img/p603.jpg" alt="Le site du festival en journée" class="ph">
             <svg viewBox="0 0 120 104" width="70" height="61" aria-hidden="true" style="position: absolute; right: 10px; bottom: -30px;"><polygon points="60,6 114,98 6,98" fill="#00BFFF" stroke="#000" stroke-width="7" stroke-linejoin="round"></polygon><text x="60" y="84" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-style="italic" font-size="44">!!!</text></svg></div>
@@ -479,6 +485,6 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=14"></script>
+<script src="assets/js/main.js?v=16"></script>
 </body>
 </html>

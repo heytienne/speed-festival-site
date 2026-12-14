@@ -266,7 +266,7 @@ a.am-listen-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
 }
 
 /* ---------- Contenus pilotés par le back-office ---------- */
-section[hidden], .checker-flat[hidden], nav li[hidden] { display: none !important; }
+section[hidden], .checker-flat[hidden], .damier[hidden], nav li[hidden] { display: none !important; }
 .pass.is-sold { opacity: .55; filter: grayscale(.6); pointer-events: none; }
 #logos .logo-cell { height: clamp(80px, 8vw, 110px); border: 3px solid #000; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 10px 14px; text-decoration: none; color: #000; font-weight: 700; text-align: center; }
 #logos .logo-cell img { max-width: 100%; max-height: 100%; object-fit: contain; }
@@ -490,3 +490,21 @@ button.pr-btn{border:0;cursor:pointer;font-family:'Barlow Condensed','Arial Narr
 .cf-submit:hover{background:#000;color:#fff}
 .cf-submit:disabled{opacity:.5;cursor:default}
 @media (max-width:560px){.cf-grid{grid-template-columns:minmax(0,1fr)}.cf-title{padding-right:0;margin-top:48px}}
+
+/* ---------- Infos pratiques : une seule ligne qui défile ---------- */
+.ic-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin-bottom:clamp(30px,4vw,50px)}
+.ic-nav{display:flex;gap:10px}
+.ic-nav[hidden]{display:none}
+.ic-nav .ca-arrow{border-color:#000}
+.ic-nav .ca-arrow:disabled{background:#FF5500;color:#000;opacity:.45}
+.ic-track{--icw:calc((100% - 3 * 22px) / 4);scroll-padding-left:4px;display:flex;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 14px;margin:-6px -4px -14px}
+.ic-track::-webkit-scrollbar{display:none}
+.ic-track:focus-visible{outline:3px solid #000;outline-offset:4px;border-radius:12px}
+.ic-track .info-card{flex:0 0 var(--icw);min-width:250px;scroll-snap-align:start}
+.ic-track .info-card > div:last-child{flex:1}
+.ic-track .info-card .info-more{margin-top:auto}
+@media (max-width:1100px){.ic-track{--icw:calc((100% - 22px) / 2.3)}}
+@media (max-width:640px){.ic-track{--icw:82%;gap:14px}.ic-track .info-card{min-width:0}}
+
+/* ---------- Damier racing (entre la Grille de départ et la billetterie) ---------- */
+.damier{--case:clamp(18px,2.2vw,30px);height:calc(var(--case) * 2);background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/calc(var(--case) * 2) calc(var(--case) * 2);border-top:4px solid #000;border-bottom:4px solid #000}

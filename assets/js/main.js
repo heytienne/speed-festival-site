@@ -383,7 +383,26 @@
         '<div style="position: relative; height: 170px; border-bottom: 4px solid #000;">' + (c.photo ? '<img src="' + esc(img(c.photo)) + '" alt="" class="ph">' : '<div class="dots" style="position:absolute;inset:0;opacity:.3;"></div>') + picto(c) + '</div>' +
         '<div style="padding: 20px; display: flex; flex-direction: column; gap: 8px;"><span class="t" style="font-size: clamp(28px, 2.6vw, 34px); font-weight: 900; text-transform: uppercase; line-height: .95;">' + esc(c.titre) + '</span><span style="font-size: 15px; line-height: 1.5;">' + txt(c.resume) + '</span><span class="info-more t">En savoir plus →</span></div></a>';
     }).join('');
+    icTrack.scrollLeft = 0;
+    icUpdate();
   }
+  /* Infos pratiques sur une seule ligne : défilement au doigt + flèches */
+  var icTrack = $('info-cards');
+  function icUpdate() {
+    var fin = icTrack.scrollLeft + icTrack.clientWidth >= icTrack.scrollWidth - 2;
+    $('ic-prev').disabled = icTrack.scrollLeft <= 6;
+    $('ic-next').disabled = fin;
+    document.querySelector('.ic-nav').hidden = icTrack.scrollWidth <= icTrack.clientWidth + 2;
+  }
+  var icTick = false;
+  icTrack.addEventListener('scroll', function () { if (icTick) return; icTick = true; requestAnimationFrame(function () { icTick = false; icUpdate(); }); }, { passive: true });
+  window.addEventListener('resize', icUpdate);
+  function icScroll(dir) {
+    var carte = icTrack.querySelector('.info-card'), pas = carte ? carte.getBoundingClientRect().width + 22 : icTrack.clientWidth * 0.9;
+    icTrack.scrollBy({ left: dir * Math.max(pas, Math.floor(icTrack.clientWidth / pas) * pas), behavior: REDUIT ? 'auto' : 'smooth' });
+  }
+  $('ic-prev').addEventListener('click', function () { icScroll(-1); });
+  $('ic-next').addEventListener('click', function () { icScroll(1); });
   /* Pictogrammes des objets interdits : choisis d'après les mots du libellé (le back-office n'a qu'à saisir le texte) */
   var PICTOS = [
     [/couteau|coupant/i, '<path d="M28 80 L68 40 L80 32 L74 46 L36 86 Z" fill="#000"></path><path d="M30 82 L20 92" stroke="#000" stroke-width="9" stroke-linecap="round"></path>'],

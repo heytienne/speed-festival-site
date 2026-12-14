@@ -79,15 +79,15 @@
     },
     {
       "titre": "Cashless",
-      "resume": "Sur place, tout se paie en cashless. Recharge, paiement, remboursement : le mode d'emploi.",
+      "resume": "Sur place, tout se paie en cashless avec ton bracelet. Recharge et remboursement : le mode d'emploi.",
       "photo": "assets/img/p255.jpg",
       "couleur": "rose",
       "pictogramme": "rond",
       "texte_pictogramme": "€",
       "intro": "Au Speed, on paie en cashless sur place.",
       "lignes": [
-        { "titre": "Recharger", "texte": "[[Où et comment recharger : en ligne avant le festival, sur place, moyens de paiement acceptés]]" },
-        { "titre": "Remboursement", "texte": "[[Comment récupérer le solde non utilisé après le festival]]" }
+        { "titre": "Recharger", "texte": "Au stand cashless sur place, ou directement avec ton téléphone une fois ton bracelet activé." },
+        { "titre": "Remboursement", "texte": "Pour récupérer tes sous, la marche à suivre sera communiquée sur [l'Instagram du Speed ↗](https://www.instagram.com/speedfestivaloff/) quelques jours après l'événement." }
       ],
       "horaires": [],
       "interdits": [],
